@@ -1,0 +1,37 @@
+# Firmware and binary images
+*.bin
+*.img
+*.trx
+*.chk
+*.elf
+*.squashfs
+*.dump
+
+# Logs and captures
+*.log
+*.pcap
+*.pcapng
+
+# Private working notes
+notes/
+
+# Extracted firmware and filesystems
+*.extracted/
+extracted/
+rootfs/
+
+# Firmware folder: only the README is tracked
+firmware/*
+!firmware/README.md
+
+# Sensitive device data
+nvram*
+*credentials*
+*passwords*
+*secrets*
+
+# Image-editing and temporary files
+*_original
+*.tmp
+*.bak
+.DS_Store
