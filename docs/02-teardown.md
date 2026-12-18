@@ -4,9 +4,10 @@ Goal: Open the device, identify the board and its major components, and locate t
 
 ## Enclosure Disassembly
 
-- Removed 5 Phillips-head screws (PH1 bit) from the bottom housing, hidden under the rubber feet.
+- Lifted the rubber feet with a guitar pick to expose the screws underneath.
+- Removed 5 Phillips-head screws (PH1 bit) from the bottom housing.
 - No security screws or tamper-evident seals.
-- Lifted the rubber feet with a guitar pick and separated the shells along the perimeter clips.
+- Separated the shells along the perimeter clips with the guitar pick.
 - Removed the RF shield lids (the frames stay soldered to the board) to expose the components underneath.
 
 ![PCB top, shield lid removed](../images/04-pcb-top.jpg)

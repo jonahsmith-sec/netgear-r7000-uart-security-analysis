@@ -24,7 +24,7 @@ This folder is reserved for firmware-related metadata only. The actual flash dum
 
 | File | Source | SquashFS MD5 |
 |---|---|---|
-| `R7000-V1.0.9.88_10.2.88.chk` | [NETGEAR KB 000061067](https://kb.netgear.com/000061067/R7000-Firmware-Version-1-0-9-88) | `eb90b501d518931bd1531b225765eb8d` |
+| `R7000-V1.0.9.88_10.2.88.chk` (inside `R7000-V1.0.9.88_10.2.88.zip`) | [NETGEAR KB 000061067](https://kb.netgear.com/000061067/R7000-Firmware-Version-1-0-9-88) | `eb90b501d518931bd1531b225765eb8d` |
 
 See `docs/04-firmware-analysis.md` for the full extraction, analysis, and comparison
 write-up.

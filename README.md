@@ -4,6 +4,8 @@ A hardware teardown, UART serial console extraction, and embedded Linux security
 analysis of a secondhand Netgear Nighthawk AC1900 R7000 wireless router, purchased
 from a thrift store with its previous owner's configuration still intact.
 
+![FT232 USB-UART adapter wired to the R7000's J252 debug header](images/07-uart-wired-setup.jpg)
+
 ## Summary
 
 This project covers identifying the device, opening the enclosure, locating and
@@ -28,6 +30,7 @@ independently verified against the official NETGEAR release.
 | Bootloader | CFE v1.0.22 |
 | Kernel | Linux 2.6.36.4brcmarm+, built 2019-06-20 |
 | Firmware | V1.0.9.88, verified unmodified against the official release |
+| Support status | End of Service: NETGEAR plans no further firmware updates ([product page](https://www.netgear.com/home/wifi/routers/r7000/)) |
 
 ## Findings Summary
 
@@ -86,4 +89,21 @@ docs/       - Phase write-ups (01-04)
 images/     - Photos and screenshots, redacted/stripped of PII and metadata
 firmware/   - Hash-only firmware metadata (no binaries)
 notes/      - Local working notes (not published; see .gitignore)
+LICENSE     - CC BY 4.0
 ```
+
+## Disclaimer
+
+This is independent research on a device I own, published for educational and
+defensive purposes. It is not affiliated with or endorsed by NETGEAR. Opening a
+device and connecting to its debug interfaces can damage it and void any
+warranty. Only test hardware you own or are authorized to test.
+
+## License
+
+Text and images in this repository are © 2026 Jonah Smith and licensed under the
+[Creative Commons Attribution 4.0 International License](LICENSE) (CC BY 4.0).
+You may share and adapt them, including commercially, as long as you give
+appropriate credit, link to the license, and indicate if changes were made.
+
+Product names and trademarks belong to their respective owners.

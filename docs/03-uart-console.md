@@ -42,7 +42,7 @@ Goal: Connect to the UART console, record what the device exposes, and document 
 | mtd18 | brcmnand | 85 MiB | JFFS2, mounted at `/tmp/media/nand` and `/mnt` |
 | mtd19 | OpenVPN | 5 MiB | JFFS2, mounted at `/tmp/openvpn` |
 
- mtd5-mtd17 are small partitions (POT, T_Meter, ML, QoSRule, debug) that were not investigated.
+mtd5-mtd17 are small partitions (POT, T_Meter, ML, QoSRule, debug) that were not investigated.
 
 ## Findings Summary
 
@@ -58,7 +58,7 @@ Goal: Connect to the UART console, record what the device exposes, and document 
 No login prompt appeared at any point after connecting. The console went straight to a BusyBox shell. Running `id` returned `uid=0(admin) gid=0(root)`, and `/etc/passwd` contains `admin:x:0:0:admin:/:/bin/sh`. Accessing this console requires physical access to the UART interface. Mitigation: Disable the console or require authentication in production builds.
 
 ### F-2: Outdated Software
-The unit was running firmware V1.0.9.88, with a 2.6.36.4 kernel and BusyBox 1.7.2. The kernel and BusyBox were both built 2019-06-20. Netgear's advisories [PSV-2019-0201](https://kb.netgear.com/000064755/Security-Advisory-for-Post-Authentication-Command-Injection-on-R7000-PSV-2019-0201) (post-authentication command injection, CVSS 6.3) and [PSV-2019-0241](https://kb.netgear.com/000064757/Security-Advisory-for-Security-Misconfiguration-on-R7000-PSV-2019-0241) (security misconfiguration, CVSS 6.6) state that R7000 firmware before 1.0.11.134 is affected. Both have local attack vectors, require credentials, and have no assigned CVE. Third-party trackers list additional CVEs for this version; those were not independently verified and are not cited here. The WAN was disconnected during analysis (a ping to the vendor's server failed), so this shows what the unit was running, not whether auto-update was configured. Mitigation: Update to the latest firmware.
+The unit was running firmware V1.0.9.88, with a 2.6.36.4 kernel and BusyBox 1.7.2. The kernel and BusyBox were both built 2019-06-20. Netgear's advisories [PSV-2019-0201](https://kb.netgear.com/000064755/Security-Advisory-for-Post-Authentication-Command-Injection-on-R7000-PSV-2019-0201) (post-authentication command injection, CVSS 6.3) and [PSV-2019-0241](https://kb.netgear.com/000064757/Security-Advisory-for-Security-Misconfiguration-on-R7000-PSV-2019-0241) (security misconfiguration, CVSS 6.6) state that R7000 firmware before 1.0.11.134 is affected. Both have local attack vectors, require credentials, and have no assigned CVE. Third-party trackers list additional CVEs for this version; those were not independently verified and are not cited here. The WAN was disconnected during analysis (a ping to the vendor's server failed), so this shows what the unit was running, not whether auto-update was configured. NETGEAR now lists the R7000 as End of Service, with no further firmware updates planned ([product page](https://www.netgear.com/home/wifi/routers/r7000/)). Mitigation: Update to the final firmware release; for continued security fixes, replace the router with a supported model.
 
 ### F-3: Services Running as Root
 `httpd`, `upnpd`, `dnsmasq`, `nas`, and `telnetenabled` all run as UID 0, so a bug in any of them would increase the potential impact of a service compromise. UPnP was enabled (`upnp_enable=1`), allowing LAN clients to request inbound port mappings. A remote-management port value was present in NVRAM, but whether remote management was enabled was not verified. Mitigation: Run services with the minimum privileges necessary and disable UPnP if unused.
@@ -91,4 +91,4 @@ No values are shown or published in this repository. Impact: whoever buys the ro
 | UART-003 | Kernel version and MTD layout | `09-uart-kernel-and-mtd.png` |
 | UART-004 | Mounts and root filesystem listing | `10-uart-mounts-and-rootfs.png` |
 
-Sources: [Netgear PSV-2019-0201](https://kb.netgear.com/000064755/Security-Advisory-for-Post-Authentication-Command-Injection-on-R7000-PSV-2019-0201), [Netgear PSV-2019-0241](https://kb.netgear.com/000064757/Security-Advisory-for-Security-Misconfiguration-on-R7000-PSV-2019-0241), [Rapid7: netgear_telnetenable](https://www.rapid7.com/db/modules/exploit/linux/telnet/netgear_telnetenable)
+Sources: [NETGEAR R7000 product page (End of Service status)](https://www.netgear.com/home/wifi/routers/r7000/), [Netgear PSV-2019-0201](https://kb.netgear.com/000064755/Security-Advisory-for-Post-Authentication-Command-Injection-on-R7000-PSV-2019-0201), [Netgear PSV-2019-0241](https://kb.netgear.com/000064757/Security-Advisory-for-Security-Misconfiguration-on-R7000-PSV-2019-0241), [Rapid7: netgear_telnetenable](https://www.rapid7.com/db/modules/exploit/linux/telnet/netgear_telnetenable)

@@ -76,4 +76,4 @@ The unit was purchased secondhand without its original power supply. Before conn
 | EXT-001 | Front exterior | `01-exterior-front.jpg` |
 | EXT-002 | Rear interface panel | `02-exterior-back.jpg` |
 | EXT-003 | Bottom identification label (redacted) | `03-bottom-label-redacted.jpg` |
-| EXT-004 | Wireless scan output (SSID and BSSID redacted) | `11-wifi-scan-redacted.png` | 
+| EXT-004 | Wireless scan output (SSID and BSSID redacted) | `11-wifi-scan-redacted.png` |

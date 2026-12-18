@@ -66,9 +66,10 @@ rootfs. No `etc/shadow` file was present.
 The official firmware matching the version identified in the boot log (doc 03) was
 downloaded from NETGEAR's knowledge base:
 
-([R7000-V1.0.9.88_10.2.88.chk](https://kb.netgear.com/000061067/R7000-Firmware-Version-1-0-9-88))
+([R7000 Firmware Version 1.0.9.88](https://kb.netgear.com/000061067/R7000-Firmware-Version-1-0-9-88))
 
-It was compared against the router's `mtd2` dump.
+The download is `R7000-V1.0.9.88_10.2.88.zip`, which contains the firmware image
+`R7000-V1.0.9.88_10.2.88.chk`. That image was compared against the router's `mtd2` dump.
 
 | | Router dump | Vendor download |
 |---|---|---|
@@ -150,8 +151,8 @@ Phase 1:
 - The extracted SquashFS filesystem is confirmed, through matching MD5 hashes and structural characteristics,
   to be identical to the filesystem contained in the official NETGEAR firmware V1.0.9.88 release.
   This supports F-2's claim that the unit was simply out of date, not running a modified firmware filesystem.
-- A previously undocumented finding (F-6) shows a remote-access framework is
-  preconfigured by default but was never enabled on this unit.
+- An additional finding (F-6), not covered in earlier phases, shows a remote-access
+  framework is preconfigured by default but was never enabled on this unit.
 - A factory reset was confirmed through post-reset NVRAM inspection to clear the previous
   owner's identified Wi-Fi credentials and configuration values from active NVRAM,
   addressing F-5's identified previous-owner configuration exposure.
@@ -184,7 +185,9 @@ Phase 1:
 | FW-007 | Post-reset wireless scan, SSID and BSSID redacted (`13-wifi-scan-post-reset-redacted.png`) |
 
 Raw firmware dumps are not published in this repository (see `firmware/README.md` for
-hash-only metadata). Hashes above are reproducible by anyone downloading the same
-official NETGEAR release.
+hash-only metadata). The vendor comparison values (TRX CRC32 and extracted SquashFS
+MD5) can be reproduced by anyone who downloads the same official NETGEAR release. The
+`mtd0`/`mtd1` and NVRAM hashes are specific to this unit and are recorded as evidence
+only.
 
 Sources: [NETGEAR KB: R7000 Firmware Version 1.0.9.88](https://kb.netgear.com/000061067/R7000-Firmware-Version-1-0-9-88)
